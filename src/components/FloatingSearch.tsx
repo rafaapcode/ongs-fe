@@ -48,39 +48,12 @@ export const FloatingSearch: React.FC<FloatingSearchProps> = ({
   return (
     <div
       ref={containerRef}
-      style={{
-        position: "absolute",
-        bottom: "32px",
-        left: "50%",
-        transform: "translateX(-50%)",
-        zIndex: 10,
-        width: "460px",
-        maxWidth: "calc(100% - 40px)",
-        display: "flex",
-        flexDirection: "column",
-        boxSizing: "border-box",
-      }}
+      className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-[10] w-[460px] max-w-[calc(100%-32px)] flex flex-col box-border"
     >
       {/* Suggestions Box - Floats UPWARDS (above input) */}
       {isOpen && matches.length > 0 && (
         <div
-          className="glass-card"
-          style={{
-            position: "absolute",
-            bottom: "100%",
-            left: 0,
-            width: "100%",
-            marginBottom: "12px",
-            maxHeight: "280px",
-            overflowY: "auto",
-            borderRadius: "12px",
-            padding: "8px",
-            background: "rgba(5, 8, 22, 0.95)",
-            borderColor: "var(--blue-light)",
-            boxShadow:
-              "0 -10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(56, 189, 248, 0.15)",
-            boxSizing: "border-box",
-          }}
+          className="glass-card absolute bottom-full left-0 w-full mb-3 max-h-[240px] sm:max-h-[280px] overflow-y-auto rounded-xl p-2 bg-[#050816]/95 border-sky-400/35 shadow-[0_-10px_30px_rgba(0,0,0,0.8),_0_0_15px_rgba(56,189,248,0.15)] box-border"
         >
           <div
             style={{
@@ -148,20 +121,9 @@ export const FloatingSearch: React.FC<FloatingSearchProps> = ({
 
       {/* Input Search Box */}
       <div
-        className="glass-card"
-        style={{
-          width: "100%",
-          display: "flex",
-          alignItems: "center",
-          borderRadius: "50px", // Beautiful pill-style rounded search bar
-          padding: "4px 16px",
-          borderColor: isOpen ? "var(--blue-light)" : "var(--border-light)",
-          background: "rgba(5, 8, 22, 0.85)",
-          boxShadow:
-            "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 10px rgba(56, 189, 248, 0.05)",
-          boxSizing: "border-box",
-          transition: "border-color 0.2s ease",
-        }}
+        className={`glass-card w-full flex items-center rounded-full px-4 py-1 sm:py-1.5 bg-[#050816]/85 shadow-[0_8px_32px_rgba(0,0,0,0.6),_0_0_10px_rgba(56,189,248,0.05)] box-border transition-colors duration-200 ${
+          isOpen ? "border-sky-400" : "border-sky-400/15"
+        }`}
       >
         <span
           style={{
@@ -176,7 +138,7 @@ export const FloatingSearch: React.FC<FloatingSearchProps> = ({
 
         <input
           type="text"
-          placeholder="Buscar ONG por nome, bairro ou categoria..."
+          placeholder="Buscar por nome, bairro, categoria..."
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -188,8 +150,8 @@ export const FloatingSearch: React.FC<FloatingSearchProps> = ({
             background: "transparent",
             border: "none",
             color: "#ffffff",
-            fontSize: "15px",
-            padding: "10px 0",
+            fontSize: "14px",
+            padding: "8px 0",
             boxShadow: "none",
           }}
         />

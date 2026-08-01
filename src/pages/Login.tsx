@@ -53,17 +53,17 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#070a13] text-gray-100 flex flex-col justify-center items-center px-4 relative">
+    <div className="min-h-screen bg-[#070a13] text-gray-100 flex flex-col justify-center items-center px-4 py-12 sm:py-6 relative">
       
       {/* Back home arrow */}
       <Link 
         to="/" 
-        className="absolute top-6 left-6 flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+        className="absolute top-4 left-4 sm:top-6 sm:left-6 flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors z-10"
       >
         <ArrowLeft size={16} /> Voltar ao mapa
       </Link>
 
-      <div className="w-full max-w-md p-8 glass-card border-sky-400/20 shadow-xl bg-black/60 relative">
+      <div className="w-full max-w-md p-6 sm:p-8 glass-card border-sky-400/20 shadow-xl bg-black/60 relative">
         <h2 className="text-2xl font-bold text-center text-white mb-2">Acesso Administrativo</h2>
         <p className="text-sm text-gray-400 text-center mb-6">
           Insira suas credenciais cadastradas para gerenciar as necessidades de sua ONG.

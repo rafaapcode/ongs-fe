@@ -59,32 +59,32 @@ export const Home: React.FC = () => {
   return (
     <div className="flex flex-col h-screen bg-[#070a13] text-gray-100">
       {/* Dynamic Header / Navbar */}
-      <header className="sticky top-0 z-[100] flex justify-between items-center px-6 py-4 bg-black/90 backdrop-blur-md border-b border-sky-400/15">
+      <header className="sticky top-0 z-[100] flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 bg-black/90 backdrop-blur-md border-b border-sky-400/15">
         <div 
           onClick={() => navigate('/')}
-          className="flex items-center gap-2.5 cursor-pointer select-none"
+          className="flex items-center gap-2 cursor-pointer select-none"
         >
           <svg 
-            width="32" 
-            height="32" 
+            width="28" 
+            height="28" 
             viewBox="0 0 24 24" 
             fill="none" 
             stroke="currentColor" 
             strokeWidth="2.5" 
             strokeLinecap="round" 
             strokeLinejoin="round" 
-            className="text-sky-400"
+            className="text-sky-400 sm:w-8 sm:h-8"
           >
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             <path d="M12 8v8" />
             <path d="M8 12h8" />
           </svg>
-          <span className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-sky-400 bg-clip-text text-transparent">
+          <span className="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-white to-sky-400 bg-clip-text text-transparent">
             ConectaONGs
           </span>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           {isLoggedIn ? (
             <>
               <span className="hidden md:inline text-sm text-gray-400 pr-4 border-r border-sky-400/15">
@@ -92,13 +92,14 @@ export const Home: React.FC = () => {
               </span>
               <button 
                 onClick={() => navigate('/admin')} 
-                className="btn-accent px-3.5 py-2 text-xs flex items-center gap-1.5"
+                className="btn-accent px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs flex items-center gap-1.5"
               >
-                Painel Admin
+                <span className="hidden sm:inline">Painel Admin</span>
+                <span className="inline sm:hidden">Painel</span>
               </button>
               <button 
                 onClick={handleLogout} 
-                className="btn-secondary px-3.5 py-2 text-xs text-red-400 border-red-500/40 hover:bg-red-500/10 hover:border-red-500 hover:shadow-red-500/20"
+                className="btn-secondary px-2.5 sm:px-3.5 py-1.5 sm:py-2 text-xs text-red-400 border-red-500/40 hover:bg-red-500/10 hover:border-red-500 hover:shadow-red-500/20"
               >
                 Sair
               </button>
@@ -106,7 +107,7 @@ export const Home: React.FC = () => {
           ) : (
             <button 
               onClick={() => navigate('/login')} 
-              className="btn-secondary px-4 py-2 text-sm shadow-md shadow-sky-400/5"
+              className="btn-secondary px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm shadow-md shadow-sky-400/5"
             >
               Sou uma ONG
             </button>

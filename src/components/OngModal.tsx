@@ -12,65 +12,16 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
   return (
     <div
       onClick={onClose}
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        backgroundColor: "rgba(0, 0, 0, 0.85)",
-        backdropFilter: "blur(8px)",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        zIndex: 200,
-        padding: "20px",
-        boxSizing: "border-box",
-      }}
+      className="fixed inset-0 bg-black/85 backdrop-blur-md flex justify-center items-center z-[200] p-4 sm:p-5 box-border"
     >
       <div
         onClick={(e) => e.stopPropagation()} // Prevent closing when clicking modal content
-        className="glass-card"
-        style={{
-          width: "100%",
-          maxWidth: "650px",
-          maxHeight: "90vh",
-          overflowY: "auto",
-          padding: "32px",
-          position: "relative",
-          borderColor: "var(--blue-light)",
-        }}
+        className="glass-card w-full max-w-[650px] max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative border-sky-400/35"
       >
         {/* Close Button */}
         <button
           onClick={onClose}
-          style={{
-            position: "absolute",
-            top: "20px",
-            right: "20px",
-            background: "rgba(255, 255, 255, 0.05)",
-            border: "1px solid var(--border-light)",
-            color: "var(--text-secondary)",
-            borderRadius: "50%",
-            width: "36px",
-            height: "36px",
-            display: "flex",
-            justifyContent: "center",
-            alignItems: "center",
-            padding: 0,
-            fontSize: "18px",
-            transition: "all 0.2s ease",
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.color = "#ffffff";
-            e.currentTarget.style.backgroundColor = "rgba(239, 68, 68, 0.2)";
-            e.currentTarget.style.borderColor = "#ef4444";
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.color = "var(--text-secondary)";
-            e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.05)";
-            e.currentTarget.style.borderColor = "var(--border-light)";
-          }}
+          className="absolute top-4 right-4 sm:top-5 sm:right-5 bg-white/5 border border-sky-400/15 text-gray-400 hover:text-white hover:bg-red-500/20 hover:border-red-500 rounded-full w-9 h-9 flex justify-center items-center p-0 text-lg transition-all duration-200 cursor-pointer"
         >
           ✕
         </button>
@@ -79,7 +30,7 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
         <div style={{ marginBottom: "24px" }}>
           <span
             style={{
-              fontSize: "12px",
+              fontSize: "11px",
               fontWeight: 700,
               background: "rgba(56, 189, 248, 0.1)",
               color: "var(--blue-light)",
@@ -93,26 +44,12 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
           >
             {ong.category}
           </span>
-          <h2
-            style={{
-              margin: "0 0 8px 0",
-              fontSize: "28px",
-              color: "#ffffff",
-              fontWeight: 800,
-            }}
-          >
+          <h2 className="m-0 mb-2 text-xl sm:text-2xl md:text-3xl text-white font-extrabold tracking-tight">
             {ong.name}
           </h2>
-          <div
-            style={{
-              display: "flex",
-              gap: "12px",
-              fontSize: "14px",
-              color: "var(--text-secondary)",
-            }}
-          >
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm text-gray-400">
             <span>📍 {ong.neighborhood}</span>
-            <span>•</span>
+            <span className="hidden sm:inline text-sky-400/30">•</span>
             <span>🏢 {ong.address}</span>
           </div>
         </div>
@@ -122,7 +59,7 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
           <h4
             style={{
               margin: "0 0 8px 0",
-              fontSize: "15px",
+              fontSize: "14px",
               textTransform: "uppercase",
               color: "var(--blue-light)",
               letterSpacing: "0.5px",
@@ -131,12 +68,7 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
             Sobre a ONG
           </h4>
           <p
-            style={{
-              fontSize: "15px",
-              color: "var(--text-primary)",
-              lineHeight: "1.6",
-              margin: 0,
-            }}
+            className="text-sm sm:text-base text-gray-200 leading-relaxed m-0"
           >
             {ong.description}
           </p>
@@ -147,7 +79,7 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
           <h4
             style={{
               margin: "0 0 12px 0",
-              fontSize: "15px",
+              fontSize: "14px",
               textTransform: "uppercase",
               color: "var(--blue-light)",
               letterSpacing: "0.5px",
@@ -171,13 +103,7 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
               apoio!
             </div>
           ) : (
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "12px",
-              }}
-            >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
               {ong.necessities.map((item) => {
                 let urgencyColor = "#38bdf8"; // low/default
                 let urgencyBg = "rgba(56, 189, 248, 0.1)";
@@ -281,12 +207,7 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
             🤝 Como doar ou ajudar?
           </h5>
           <p
-            style={{
-              fontSize: "13px",
-              color: "var(--text-secondary)",
-              lineHeight: "1.5",
-              marginBottom: "16px",
-            }}
+            className="text-xs sm:text-sm text-gray-400 leading-relaxed mb-4"
           >
             Entre em contato diretamente com a equipe da ONG por telefone ou
             e-mail abaixo para agendar sua entrega de doação ou entender outras
@@ -294,22 +215,16 @@ export const OngModal: React.FC<OngModalProps> = ({ ong, onClose }) => {
           </p>
 
           <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "20px",
-              borderTop: "1px solid rgba(255, 255, 255, 0.05)",
-              paddingTop: "12px",
-            }}
+            className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-5 border-t border-white/5 pt-3 text-xs sm:text-sm"
           >
-            <div style={{ fontSize: "13px" }}>
+            <div>
               📞{" "}
               <span style={{ color: "var(--text-secondary)" }}>Telefone:</span>{" "}
               <strong style={{ color: "var(--blue-light)" }}>
                 {ong.contactPhone}
               </strong>
             </div>
-            <div style={{ fontSize: "13px" }}>
+            <div>
               ✉️ <span style={{ color: "var(--text-secondary)" }}>E-mail:</span>{" "}
               <strong style={{ color: "var(--blue-light)" }}>
                 {ong.contactEmail}

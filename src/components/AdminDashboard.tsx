@@ -509,41 +509,41 @@ export const AdminDashboard: React.FC = () => {
       )}
 
       {/* Admin Navbar Header */}
-      <header className="sticky top-0 z-50 flex justify-between items-center px-6 py-4 bg-black/90 backdrop-blur-md border-b border-sky-400/15">
+      <header className="sticky top-0 z-50 flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 bg-black/90 backdrop-blur-md border-b border-sky-400/15">
         <div
           onClick={() => navigate("/")}
-          className="flex items-center gap-2.5 cursor-pointer select-none"
+          className="flex items-center gap-2 cursor-pointer select-none"
         >
           <svg
-            width="28"
-            height="28"
+            width="24"
+            height="24"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="2.5"
-            className="text-sky-400"
+            className="text-sky-400 sm:w-7 sm:h-7"
           >
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             <path d="M12 8v8" />
             <path d="M8 12h8" />
           </svg>
-          <span className="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white to-sky-400 bg-clip-text text-transparent">
-            ConectaONGs Admin
+          <span className="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-white to-sky-400 bg-clip-text text-transparent">
+            ConectaONGs <span className="hidden sm:inline">Admin</span>
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             onClick={() => navigate("/")}
-            className="hidden md:flex btn-secondary px-3.5 py-1.5 text-xs items-center gap-1.5"
+            className="btn-secondary px-2.5 sm:px-3.5 py-1.5 text-xs flex items-center gap-1.5"
           >
-            <Home size={14} /> Voltar ao Mapa
+            <Home size={14} /> <span className="hidden sm:inline">Voltar ao Mapa</span>
           </button>
           <button
             onClick={handleLogout}
-            className="btn-secondary px-3.5 py-1.5 text-xs text-rose-400 border-rose-500/35 hover:bg-rose-500/10 hover:border-rose-500 flex items-center gap-1.5"
+            className="btn-secondary px-2.5 sm:px-3.5 py-1.5 text-xs text-rose-400 border-rose-500/35 hover:bg-rose-500/10 hover:border-rose-500 flex items-center gap-1.5"
           >
-            <LogOut size={14} /> Sair
+            <LogOut size={14} /> <span className="hidden sm:inline">Sair</span>
           </button>
         </div>
       </header>
@@ -584,23 +584,27 @@ export const AdminDashboard: React.FC = () => {
           <div className="flex flex-row lg:flex-col gap-2 bg-black/40 p-1.5 rounded-xl border border-sky-400/10">
             <button
               onClick={() => setActiveTab("necessidades")}
-              className={`flex-1 flex items-center justify-center lg:justify-start gap-2.5 px-4 py-3 rounded-lg text-xs font-bold transition-all ${
+              className={`flex-1 flex items-center justify-center lg:justify-start gap-2 px-3 sm:px-4 py-3 rounded-lg text-xs font-bold transition-all ${
                 activeTab === "necessidades"
                   ? "bg-blue-600 text-white shadow-lg shadow-blue-600/15"
                   : "text-gray-400 hover:text-white hover:bg-white/5"
               }`}
             >
-              <ClipboardList size={15} /> Necessidades
+              <ClipboardList size={15} />{" "}
+              <span className="hidden sm:inline">Necessidades</span>
+              <span className="inline sm:hidden">Itens</span>
             </button>
             <button
               onClick={() => setActiveTab("perfil")}
-              className={`flex-1 flex items-center justify-center lg:justify-start gap-2.5 px-4 py-3 rounded-lg text-xs font-bold transition-all ${
+              className={`flex-1 flex items-center justify-center lg:justify-start gap-2 px-3 sm:px-4 py-3 rounded-lg text-xs font-bold transition-all ${
                 activeTab === "perfil"
                   ? "bg-blue-600 text-white shadow-lg shadow-blue-600/15"
                   : "text-gray-400 hover:text-white hover:bg-white/5"
               }`}
             >
-              <User size={15} /> Configurar Perfil
+              <User size={15} />{" "}
+              <span className="hidden sm:inline">Configurar Perfil</span>
+              <span className="inline sm:hidden">Perfil</span>
             </button>
           </div>
         </aside>
@@ -958,14 +962,14 @@ export const AdminDashboard: React.FC = () => {
                     <label className="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-1">
                       <MapIcon size={14} /> Geolocalização no Mapa
                     </label>
-                    <span className="text-[11px] text-gray-500">
+                    <span className="hidden sm:inline text-[11px] text-gray-500">
                       Arraste o pin ou clique no mapa para ajustar seu local de
                       atuação
                     </span>
                   </div>
                   <div
                     ref={miniMapContainerRef}
-                    className="w-full h-[250px] rounded-xl border border-sky-400/15 bg-black/45 overflow-hidden relative z-10 shadow-inner"
+                    className="w-full h-[200px] sm:h-[250px] rounded-xl border border-sky-400/15 bg-black/45 overflow-hidden relative z-10 shadow-inner"
                   />
                 </div>
 
